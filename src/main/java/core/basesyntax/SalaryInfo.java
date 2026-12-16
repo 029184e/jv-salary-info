@@ -4,11 +4,13 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class SalaryInfo {
+    private static final DateTimeFormatter DATE_FORMATTER =
+            DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
     public String getSalaryInfo(String[] names, String[] data, String dateFrom, String dateTo) {
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-        LocalDate from = LocalDate.parse(dateFrom, formatter);
-        LocalDate to = LocalDate.parse(dateTo, formatter);
+        LocalDate from = LocalDate.parse(dateFrom, DATE_FORMATTER);
+        LocalDate to = LocalDate.parse(dateTo, DATE_FORMATTER);
 
         String result = "";
 
@@ -20,7 +22,7 @@ public class SalaryInfo {
             for (String record : data) {
 
                 String[] parts = record.split(" ");
-                LocalDate workDate = LocalDate.parse(parts[0], formatter);
+                LocalDate workDate = LocalDate.parse(parts[0], DATE_FORMATTER);
 
                 if (!workDate.isBefore(from) && !workDate.isAfter(to)) {
                     if (parts[1].equals(name)) {
